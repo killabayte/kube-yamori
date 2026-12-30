@@ -1,0 +1,32 @@
+# Draft API inputs for M1. No CRDs are installed by this repository.
+# The platform has already allowed the checkout Deployment and the fake adapter.
+apiVersion: yamori.killabayte.github.io/v1alpha1
+kind: OpsAgent
+metadata:
+  name: rollout-watch
+  namespace: yamori-shop
+spec:
+  mode: Observe
+  runtimeRef: fake-v1
+  target:
+    kind: Deployment
+    namespace: shop
+    name: checkout
+  tools:
+    - ReadRollout
+  budget:
+    maxRunsPerHour: 4
+    timeoutSeconds: 90
+    maxToolCalls: 1
+    maxTokens: 2048
+  suspended: false
+---
+# A new name requests a new investigation, subject to the same budget.
+apiVersion: yamori.killabayte.github.io/v1alpha1
+kind: AgentRun
+metadata:
+  name: checkout-rollout-001
+  namespace: yamori-shop
+spec:
+  agentRef: rollout-watch
+  trigger: Manual

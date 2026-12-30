@@ -1,0 +1,28 @@
+{
+  "request": {
+    "protocol": "yamori.run.v1alpha1",
+    "runID": "run-001",
+    "task": "AssessRollout",
+    "evidence": [
+      {
+        "id": "e1",
+        "tool": "ReadRollout",
+        "generation": 12,
+        "observedGeneration": 12,
+        "desired": 4,
+        "updated": 2,
+        "available": 2,
+        "progressing": "False",
+        "reason": "ProgressDeadlineExceeded"
+      }
+    ]
+  },
+  "result": {
+    "protocol": "yamori.run.v1alpha1",
+    "runID": "run-001",
+    "finding": "RolloutStalled",
+    "evidenceIDs": ["e1"],
+    "nextCheck": "InspectReadiness",
+    "cause": "Unknown"
+  }
+}
